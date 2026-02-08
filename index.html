@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Manvi! 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(135deg, #ff69b4 0%, #ffc0cb 50%, #ffe4f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Snowfall Animation */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.5em;
+            font-family: Arial, sans-serif;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(100vh) translateX(var(--tx));
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            width: 95%;
+            max-width: 600px;
+            animation: fadeInDown 1s ease-in-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page 1 - Birthday Greeting */
+        .page1 {
+            animation: slideInLeft 0.8s ease-in-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .greeting-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            backdrop-filter: blur(10px);
+            border: 3px solid #ff1493;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 50px rgba(255, 105, 180, 0.5);
+            }
+        }
+
+        .greeting-box h1 {
+            font-size: 3em;
+            color: #ff1493;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .greeting-box p {
+            font-size: 1.3em;
+            color: #333;
+            margin: 20px 0;
+            animation: fadeInUp 1.5s ease-in-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Emojis Animation */
+        .emoji {
+            display: inline-block;
+            font-size: 2em;
+            margin: 0 5px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .emoji:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .emoji:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Buttons */
+        .button {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.6);
+        }
+
+        .button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Page 2 - Full Message */
+        .page2 {
+            display: none;
+            animation: waterWipeUp 0.8s ease-in-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes waterWipeUp {
+            0% {
+                opacity: 0;
+                clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+            }
+            100% {
+                opacity: 1;
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+        }
+
+        .page2.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .message-box {
+            background: rgba(255, 192, 203, 0.95);
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border: 3px solid #ff1493;
+            animation: slideInUp 0.8s ease-in-out;
+            font-family: 'Dancing Script', cursive !important;
+            font-size: 1.1em;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-box h2 {
+            font-size: 2.2em;
+            color: #000;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        .message-box p {
+            font-size: 1em;
+            color: #333;
+            line-height: 1.8;
+            margin: 15px 0;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        /* Image at bottom */
+        .image-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 20px;
+        }
+
+        .birthday-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+            opacity: 0.7;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid #ff1493;
+            transition: all 0.3s ease;
+        }
+
+        .birthday-img:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Decorative shapes */
+        .heart {
+            position: absolute;
+            color: #ff1493;
+            font-size: 2em;
+            opacity: 0.6;
+            animation: heartFloat 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .greeting-box h1 {
+                font-size: 2.2em;
+            }
+
+            .greeting-box {
+                padding: 30px 15px;
+            }
+
+            .message-box {
+                padding: 25px 15px;
+            }
+
+            .message-box h2 {
+                font-size: 1.8em;
+            }
+
+            .message-box p {
+                font-size: 0.95em;
+            }
+
+            .emoji {
+                font-size: 1.5em;
+            }
+        }
+
+        /* Back Button */
+        .back-button {
+            background: linear-gradient(135deg, #000, #333);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1 -->
+        <div class="page1" id="page1">
+            <div class="greeting-box">
+                <h1>Happy Birthday Manvi! 🎂</h1>
+                <p style="font-size: 1.2em; margin-top: 25px;">
+                    <span class="emoji">🎉</span>
+                    <span class="emoji">🎁</span>
+                    <span class="emoji">🎊</span>
+                </p>
+                <p>Tere liye ek special message hai 💕</p>
+                <button class="button" onclick="showPage2()">View More →</button>
+            </div>
+        </div>
+
+        <!-- Page 2 -->
+        <div class="page2" id="page2">
+            <div class="message-box">
+                <h2>❤️ Dear Manvi ❤️</h2>
+                <p>
+                    Finally, aj tu 17 ki ho gayi, and sath ke sath aj Propose day bhi hai!
+                </p>
+                <p>
+                    Is baat pe apane bande ko propose kardee! And meko ₹100 bhej dena, Chocolate ke liye 😇
+                </p>
+                <p>
+                    Chl, tu apna Birthday enjoy kar, and enjoy karne mein ye ni bhul jaiyoo, 17 se Boards bhi hai... 🤧
+                </p>
+                <p>
+                    Jyada ni, aj se 9th day pe 😐
+                </p>
+                <p>
+                    And gift ki tension na lena, apko gift 2009 mein pahunch jayega, baki maje karo 🕺🕺
+                </p>
+                
+                <div class="image-container">
+                    <img src="Manvi.jpg" alt="Birthday Girl" class="birthday-img" />
+                </div>
+
+                <button class="back-button" onclick="showPage1()">← Back</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 50 + '%';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        // Create snowflakes
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.innerHTML = '❄';
+            snowflake.className = 'snowflake';
+            const randomX = Math.random() * window.innerWidth;
+            snowflake.style.left = randomX + 'px';
+            snowflake.style.setProperty('--tx', (Math.random() - 0.5) * 100 + 'px');
+            const duration = Math.random() * 5 + 10;
+            snowflake.style.animationDuration = duration + 's';
+            document.body.appendChild(snowflake);
+            setTimeout(() => snowflake.remove(), duration * 1000);
+        }
+
+        // Create hearts every 500ms
+        setInterval(createHeart, 500);
+
+        // Create snowflakes every 300ms
+        setInterval(createSnowflake, 300);
+
+        // Page switching functions
+        function showPage2() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').classList.add('active');
+        }
+
+        function showPage1() {
+            document.getElementById('page2').classList.remove('active');
+            document.getElementById('page2').style.display = 'none';
+            document.getElementById('page1').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
