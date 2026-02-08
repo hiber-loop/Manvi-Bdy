@@ -5,6 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happy Birthday Manvi! 🎂</title>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Music Control Panel -->
+    <div id="music-control" style="position:fixed;top:20px;right:20px;z-index:1000;">
+        <div style="
+            background:rgba(255,20,147,0.95);padding:15px;border-radius:20px;
+            box-shadow:0 8px 25px rgba(255,20,147,0.4);backdrop-filter:blur(10px);
+            font-family:'Dancing Script',cursive;text-align:center;
+        ">
+            <button onclick="toggleMusic()" id="musicBtn" style="
+                background:#ff69b4;padding:10px 15px;border:none;border-radius:15px;color:white;
+                font-size:16px;cursor:pointer;margin:5px;font-family:'Dancing Script',cursive;font-weight:bold;
+                box-shadow:0 4px 15px rgba(255,105,180,0.4);
+            ">🎵 Play</button>
+            
+            <div style="margin-top:10px;font-size:14px;color:white;">
+                <button onclick="prevSong()" style="background:rgba(255,255,255,0.2);border:none;color:white;padding:5px 10px;border-radius:10px;font-size:12px;cursor:pointer;margin:0 2px;">⏮️</button>
+                <span id="currentSong" style="font-weight:bold;">Ishqa Ve Chhaddeya</span>
+                <button onclick="nextSong()" style="background:rgba(255,255,255,0.2);border:none;color:white;padding:5px 10px;border-radius:10px;font-size:12px;cursor:pointer;margin:0 2px;">⏭️</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="Ishqa Ve Chhaddeya.mp3" type="audio/mpeg">
+    </audio>
+
     <style>
         * {
             margin: 0;
@@ -42,6 +68,94 @@
                 transform: translateY(100vh) translateX(var(--tx));
                 opacity: 0;
             }
+        }
+
+        /* Gallery Modal */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gallery-modal.active {
+            display: flex;
+        }
+
+        .gallery-img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255,20,147,0.5);
+            animation: imgZoomIn 0.5s ease-out;
+        }
+
+        @keyframes imgZoomIn {
+            from {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,20,147,0.9);
+            color: white;
+            border: none;
+            padding: 20px 25px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-nav:hover {
+            background: #ff1493;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .gallery-nav.prev {
+            left: 30px;
+        }
+
+        .gallery-nav.next {
+            right: 30px;
+        }
+
+        .gallery-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: rgba(255,20,147,0.9);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+
+        .gallery-close:hover {
+            background: #ff1493;
+            transform: scale(1.1);
         }
 
         /* Main Container */
@@ -219,8 +333,6 @@
             backdrop-filter: blur(10px);
             border: 3px solid #ff1493;
             animation: slideInUp 0.8s ease-in-out;
-            font-family: 'Dancing Script', cursive !important;
-            font-size: 1.1em;
         }
 
         @keyframes slideInUp {
@@ -242,20 +354,22 @@
         }
 
         .message-box p {
-            font-size: 1em;
+            font-size: 1.1em;
             color: #333;
             line-height: 1.8;
             margin: 15px 0;
             text-align: left;
             font-weight: 500;
+            font-family: 'Dancing Script', cursive;
         }
 
-        /* Image at bottom */
+        /* Image at bottom - CLICKABLE */
         .image-container {
             margin-top: 30px;
             display: flex;
             justify-content: flex-end;
             padding-right: 20px;
+            cursor: pointer;
         }
 
         .birthday-img {
@@ -265,13 +379,14 @@
             object-fit: cover;
             opacity: 0.7;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            border: 2px solid #ff1493;
+            border: 3px solid #ff1493;
             transition: all 0.3s ease;
         }
 
         .birthday-img:hover {
             opacity: 1;
-            transform: scale(1.1);
+            transform: scale(1.2);
+            border-color: #ff1744;
         }
 
         /* Decorative shapes */
@@ -322,6 +437,24 @@
 
             .emoji {
                 font-size: 1.5em;
+            }
+
+            .gallery-nav {
+                padding: 15px 20px;
+                font-size: 20px;
+            }
+
+            .gallery-nav.prev {
+                left: 20px;
+            }
+
+            .gallery-nav.next {
+                right: 20px;
+            }
+
+            #music-control {
+                top: 10px;
+                right: 10px;
             }
         }
 
@@ -382,8 +515,9 @@
                     And gift ki tension na lena, apko gift 2009 mein pahunch jayega, baki maje karo 🕺🕺
                 </p>
                 
-                <div class="image-container">
-                    <img src="Manvi.jpg" alt="Birthday Girl" class="birthday-img" />
+                <!-- CLICKABLE IMAGE GALLERY -->
+                <div class="image-container" onclick="openGallery(0)">
+                    <img src="Manvi.jpg" alt="Birthday Girl" class="birthday-img" id="thumb-img" />
                 </div>
 
                 <button class="back-button" onclick="showPage1()">← Back</button>
@@ -391,8 +525,91 @@
         </div>
     </div>
 
-    <!-- Floating Hearts -->
+    <!-- IMAGE GALLERY MODAL -->
+    <div class="gallery-modal" id="galleryModal">
+        <button class="gallery-nav prev" onclick="changeImage(-1)">←</button>
+        <img id="galleryImg" class="gallery-img" src="Manvi.jpg" />
+        <button class="gallery-nav next" onclick="changeImage(1)">→</button>
+        <button class="gallery-close" onclick="closeGallery()">✕ Close</button>
+    </div>
+
+    <!-- Scripts -->
     <script>
+        // ========== MUSIC PLAYLIST ==========
+        const musicPlaylist = [
+            { name: "Ishqa Ve Chhaddeya", src: "Ishqa Ve Chhaddeya.mp3" },
+            { name: "Dooron Dooron", src: "Dooron Dooron.mp3" },
+            { name: "Zaroor", src: "Zaroor.mp3" }
+        ];
+        let currentSongIndex = 0;
+        let isPlaying = false;
+
+        // ========== GALLERY ==========
+        const galleryImages = [
+            "Manvi.jpg",
+            "Manvi2.jpg",
+            "Manvi3.jpg",
+            "Manvi4.jpg"
+        ];
+        let currentImageIndex = 0;
+
+        // Music Functions
+        function toggleMusic() {
+            const music = document.getElementById('bgMusic');
+            const btn = document.getElementById('musicBtn');
+            
+            if (isPlaying) {
+                music.pause();
+                btn.innerHTML = '▶️ Play';
+                btn.style.background = '#ff69b4';
+                isPlaying = false;
+            } else {
+                music.play();
+                btn.innerHTML = '⏸️ Pause';
+                btn.style.background = '#ff1744';
+                music.volume = 0.3;
+                isPlaying = true;
+            }
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % musicPlaylist.length;
+            loadSong();
+        }
+
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + musicPlaylist.length) % musicPlaylist.length;
+            loadSong();
+        }
+
+        function loadSong() {
+            const music = document.getElementById('bgMusic');
+            const songName = document.getElementById('currentSong');
+            
+            music.src = musicPlaylist[currentSongIndex].src;
+            songName.textContent = musicPlaylist[currentSongIndex].name;
+            
+            if (isPlaying) {
+                music.play();
+            }
+        }
+
+        // Gallery Functions
+        function openGallery(index) {
+            currentImageIndex = index;
+            document.getElementById('galleryImg').src = galleryImages[index];
+            document.getElementById('galleryModal').classList.add('active');
+        }
+
+        function changeImage(direction) {
+            currentImageIndex = (currentImageIndex + direction + galleryImages.length) % galleryImages.length;
+            document.getElementById('galleryImg').src = galleryImages[currentImageIndex];
+        }
+
+        function closeGallery() {
+            document.getElementById('galleryModal').classList.remove('active');
+        }
+
         // Create floating hearts
         function createHeart() {
             const heart = document.createElement('div');
@@ -436,6 +653,18 @@
             document.getElementById('page2').style.display = 'none';
             document.getElementById('page1').style.display = 'block';
         }
+
+        // Close gallery on outside click
+        document.getElementById('galleryModal').addEventListener('click', function(e) {
+            if (e.target === this) closeGallery();
+        });
+
+        // Keyboard controls
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') changeImage(-1);
+            if (e.key === 'ArrowRight') changeImage(1);
+            if (e.key === 'Escape') closeGallery();
+        });
     </script>
 </body>
 </html>
