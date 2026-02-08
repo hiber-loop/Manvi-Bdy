@@ -413,50 +413,67 @@
             }
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 600px) {
-            .greeting-box h1 {
-                font-size: 2.2em;
-            }
+        /* Mobile Responsive - 40% SMALLER */
+@media (max-width: 600px) {
+    .greeting-box h1 {
+        font-size: 1.3em !important; /* 2.2em se 1.3em */
+    }
 
-            .greeting-box {
-                padding: 30px 15px;
-            }
+    .greeting-box {
+        padding: 18px 12px !important; /* 30px 15px se chhota */
+    }
 
-            .message-box {
-                padding: 25px 15px;
-            }
+    .message-box {
+        padding: 15px 12px !important; /* 25px 15px se chhota */
+    }
 
-            .message-box h2 {
-                font-size: 1.8em;
-            }
+    .message-box h2 {
+        font-size: 1.1em !important; /* 1.8em se bahut chhota */
+    }
 
-            .message-box p {
-                font-size: 0.95em;
-            }
+    .message-box p {
+        font-size: 0.7em !important; /* 0.95em se 40% chhota */
+        line-height: 1.5;
+    }
 
-            .emoji {
-                font-size: 1.5em;
-            }
+    .emoji {
+        font-size: 1.1em !important; /* 1.5em se chhota */
+    }
 
-            .gallery-nav {
-                padding: 15px 20px;
-                font-size: 20px;
-            }
+    .button, .back-button {
+        padding: 10px 25px !important;
+        font-size: 0.85em !important;
+    }
 
-            .gallery-nav.prev {
-                left: 20px;
-            }
+    .gallery-nav {
+        padding: 10px 15px !important;
+        font-size: 16px !important;
+    }
 
-            .gallery-nav.next {
-                right: 20px;
-            }
+    .gallery-nav.prev {
+        left: 15px !important;
+    }
 
-            #music-control {
-                top: 10px;
-                right: 10px;
-            }
-        }
+    .gallery-nav.next {
+        right: 15px !important;
+    }
+
+    #music-control {
+        top: 8px !important;
+        right: 8px !important;
+        transform: scale(0.7) !important; /* Music panel 30% chhota */
+    }
+
+    #music-control button {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+    }
+
+    .birthday-img {
+        width: 40px !important;
+        height: 40px !important; /* 60px se 40px */
+    }
+}
 
         /* Back Button */
         .back-button {
@@ -668,3 +685,4 @@
     </script>
 </body>
 </html>
+
