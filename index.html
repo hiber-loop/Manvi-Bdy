@@ -373,8 +373,8 @@
         }
 
         .birthday-img {
-            width: 60px;
-            height: 60px;
+            width: 70px;
+            height: 70px;
             border-radius: 10px;
             object-fit: cover;
             opacity: 0.7;
@@ -534,18 +534,19 @@
                 
                 <!-- CLICKABLE IMAGE GALLERY -->
                 <div class="image-container" onclick="openGallery(0)">
-                    <img src="Manvi.jpg" alt="Birthday Girl" class="birthday-img" id="thumb-img" />
+                    <img src="Manvi5.webp" alt="Birthday Girl" class="birthday-img" id="thumb-img" />
                 </div>
 
                 <button class="back-button" onclick="showPage1()">← Back</button>
             </div>
+            <p align="center" style="margin-top: 20px; font-size: 0.9em; color: #555;">Made with ❤️ by your Friend.</p>
         </div>
     </div>
 
     <!-- IMAGE GALLERY MODAL -->
     <div class="gallery-modal" id="galleryModal">
         <button class="gallery-nav prev" onclick="changeImage(-1)">←</button>
-        <img id="galleryImg" class="gallery-img" src="Manvi.jpg" />
+        <img id="galleryImg" class="gallery-img" src="Manvi5.webp" />
         <button class="gallery-nav next" onclick="changeImage(1)">→</button>
         <button class="gallery-close" onclick="closeGallery()">✕ Close</button>
     </div>
@@ -566,7 +567,8 @@
             "Manvi.jpg",
             "Manvi2.jpg",
             "Manvi3.jpg",
-            "Manvi4.jpg"
+            "Manvi4.jpg",
+            "Manvi5.webp"
         ];
         let currentImageIndex = 0;
 
@@ -685,4 +687,3 @@
     </script>
 </body>
 </html>
-
